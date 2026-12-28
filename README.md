@@ -1,6 +1,6 @@
 # Practical IDs
 
-Specification, version 0.7 (draft)
+Specification, version 0.08 (draft)
 
 A format for IDs that people can read, copy and type without mistakes, and that programs can't mix up. A support case, for example, gets an ID such as `CA_8RF3K`: `CA` says that it is a case, and `8RF3K` which one.
 
@@ -199,7 +199,7 @@ There are three ways. Each kind uses one of them, chosen at the start and for go
 
 ### The counter
 
-Ways 1 and 2 need a counter that never gives the same number twice, even when many ask at the same moment. Don't build the locking yourself, use what is there:
+Ways 1 and 2 need a counter that never gives the same number twice, even when many ask at the same moment. Its first number is 1. Don't build the locking yourself, use what is there:
 
 | Counter in | Who does the locking | Good for |
 |---|---|---|
@@ -218,14 +218,14 @@ When the counter can't be reached, the thing is kept without an ID and gets one 
 
 An ID is a number, written with more digits than ten. Their order is `3 4 6 8 9`, then the letters from `A` to `Y`, so `3` stands for zero and `4` for one. A program can always get the number back from the ID.
 
-Counting starts at the first number that fills the width by itself, as 10000 does for five ordinary digits. For the kind `CA`, in strict:
+Counting starts at the first number that fills the width by itself, as 10000 does for five ordinary digits. So the counter's number 1 gives that number, 2 the one after it, and so on. For the kind `CA`, in strict:
 
-| | Number | ID |
+| Counter | Number | ID |
 |---|---|---|
-| First | 194,481 | `CA_43333` |
-| Second | 194,482 | `CA_43334` |
-| 22nd | 194,502 | `CA_43343` |
-| A million later | 1,194,481 | `CA_C6YK4` |
+| 1 | 194,481 | `CA_43333` |
+| 2 | 194,482 | `CA_43334` |
+| 22 | 194,502 | `CA_43343` |
+| 1,000,001 | 1,194,481 | `CA_C6YK4` |
 
 How many IDs each kind can have:
 
@@ -246,6 +246,19 @@ From IDs in order, anyone who has two of them can work out how many there were i
 It works like a deck of cards that has one card for each possible ID. The deck is shuffled once and then dealt from the top: the order looks random, but no card can come twice. Nobody has to store the deck. A key defines the shuffle, and a calculation tells which card is at place 1, 2, 3 and so on. This is known as format-preserving encryption.
 
 - Use a proven method, not one of your own.
+
+**Exactly how,** so that every program gives the same ID for the same number and key:
+
+| | |
+|---|---|
+| Method | FF1, from [NIST SP 800-38G](https://csrc.nist.gov/pubs/sp/800/38/g/final), with AES |
+| Key | 32 bytes (AES-256), from a secure random source, written as 64 hex digits |
+| Digits | the signs of the set, in the order of [the signs](#the-signs) table: `3` is 0, `4` is 1, and so on. The radix is 21 in strict, 26 in relaxed |
+| Tweak | the signs of the kind, as ASCII bytes: `CA` is `43 41` |
+| Input | the counter's number minus 1, written with as many digits as the width, with leading `3`s |
+| Output | the signs after the kind |
+
+NIST's [revision of it](https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd) asks for at least a million possible values, so shuffled IDs have 5 signs or more after the kind. As any sign may come first, a kind has a few more shuffled IDs than IDs in order: 4.08 million with 5 signs in strict, 11.9 million in relaxed.
 - The key must never change. With another key, an ID could come twice.
 - Whoever has the key can work out the count, and nothing more.
 
@@ -269,7 +282,7 @@ IDs that contain a word from the [block lists](blocklists) are not given out. **
 
 - **Languages:** there is one list for each language. They can't be complete, and corrections by speakers are welcome.
 - **Digits that stand for letters:** before comparing, `3` is read as `E`, `4` as `A` and `8` as `B`, in the ID and in the blocked words alike. Underscores are removed first.
-- **When one is found,** in the whole ID with its kind, it is skipped and the next one is used. With 5 signs after the kind this happens to between one in 100 and one in 400 for most kinds, and more often to a kind whose signs begin a blocked word. It leaves gaps that do no harm.
+- **When one is found,** in the whole ID with its kind, it is skipped: its counter's number is used up and the next one is taken, or a random ID is drawn again. The same holds for IDs that look like dates in strict. With 5 signs after the kind this happens to between one in 100 and one in 400 for most kinds, and more often to a kind whose signs begin a blocked word. It leaves gaps that do no harm.
 - **Only when making an ID.** An existing ID stays valid when the lists grow, and reading an ID never looks at them.
 
 ## Examples
