@@ -91,7 +91,7 @@ There are two sets:
 | `8` | yes | yes | Can look like `B`, but is rarely mistaken for it |
 | `9` | yes | yes |  |
 | `A` | yes | yes |  |
-| `B` | **no** | yes | Sounds like `P` and `D` on the phone |
+| `B` | **no** | yes | Sounds like `P` and `D` on the phone, and can look like `8` |
 | `C` | yes | yes |  |
 | `D` | **no** | yes | Sounds like `T` and `B` on the phone |
 | `E` | yes | yes |  |
@@ -118,6 +118,9 @@ There are two sets:
 | `Z` | **no** | **no** | Looks like `2` |
 | `_` | for reading only | for reading only | Follows the kind and may part long IDs into groups. Never part of the value, like the dots in a Gmail address: with or without it, it is the same ID. So it isn't counted below. The only special character allowed, because a double click usually selects across it, unlike a dash, space or dot |
 | **Total** | **20** | **26** | |
+
+- **Strict (20):** `3 4 6 8 9 A C E F G H J K Q R U V W X Y`
+- **Relaxed (26):** `3 4 6 8 9 A B C D E F G H J K M N P Q R T U V W X Y`
 
 **Look alike:** `1`/`l`, `0`/`O`, `2`/`Z` and `1`/`7` made up more than half of the errors in a Bell Laboratories study, as cited in [Misidentification of Alphanumeric Symbols](https://psqh.com/analysis/misidentification-of-alphanumeric-symbols).
 
