@@ -287,6 +287,8 @@ IDs that contain a word from the [block lists](blocklists) are not given out. **
 
 ## Examples
 
+Every implementation must give the answers in [`examples.json`](examples.json): reading texts, and making the ID for a counter's number in each way, with blocked ones skipped.
+
 For the kind `CA`, with 5 signs after it:
 
 | Text | Valid in strict? | |
