@@ -353,6 +353,14 @@ This shows each format as it comes. Some can be changed: Nano ID and Sqids, for 
 
 **Also related:** [Crockford's Base32](https://www.crockford.com/base32) ignores case and leaves out some lookalikes, and ULID and TypeID use its signs. [Stripe](https://dev.to/stripe/designing-apis-for-humans-object-ids-3o5a) puts the kind in front of its IDs, for the same reasons as here.
 
+## Implementations
+
+| Language | Library |
+|---|---|
+| JavaScript | [practical_ids_js](https://github.com/karmousbezzit/practical_ids_js) |
+
+Each one must pass [`examples.json`](examples.json).
+
 ## Licence
 
 © 2026 Houssem Lamti. You may use, change and share this specification under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [`LICENSE`](LICENSE). Please credit it like this, and say if you changed it:
