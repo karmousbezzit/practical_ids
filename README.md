@@ -2,7 +2,7 @@
 
 Specification, version 0.7 (draft)
 
-`CA_8RF3K`
+A format for IDs that people can read, copy and type without mistakes, and that programs can't mix up. A support case, for example, gets an ID such as `CA_8RF3K`: `CA` says that it is a case, and `8RF3K` which one.
 
 ## What an ID is
 
