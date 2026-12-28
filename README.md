@@ -358,6 +358,7 @@ This shows each format as it comes. Some can be changed: Nano ID and Sqids, for 
 | Language | Library |
 |---|---|
 | JavaScript | [practical_ids_js](https://github.com/karmousbezzit/practical_ids_js) |
+| Rust | [practical_ids_rust](https://github.com/karmousbezzit/practical_ids_rust) |
 
 Each one must pass [`examples.json`](examples.json).
 
